@@ -53,6 +53,8 @@ Orbitals of the sample are not directly connected with used _LCAO basis-set_ of 
 
 _cut_atoms_ option can be use for (considerably) speeding up the calculations (,especially for thick slabs and high _pbc_ options). In most cases you can cut-out all the atoms that are 3 Å bellow the top-most (current-important) atom. (By current important, we mean anything that has considerable states on it. I.e. Hydrogens on the flat organic structures has probably much lower contributions than C atoms, then the C atoms counts). Or sometimes hydrocarbons on silicon can has much lower contributions than Si adatoms, then the Si adatoms counts.)
 
+If you have high-electro negativity differences in between atoms contributing to the current __always__ check Hartree potential above these atoms. If big changes of the potential above your top-most atoms appear, try to estimate _lower_atoms_ and_lower_coefs_ (rescaling for highly electro-negative atoms). E.g. for O in carbonyl group of TOAT molecule, the oxygens the _lower_coefs_ were set to _0.5_ ( PRB 95, 045407 (2017) ).
+
 Outputs can be in:
 - _grayscale_ __png__ images -- 2D for each height.
 - WSxM __xyz__ files -- 2D for each height.
@@ -70,3 +72,16 @@ We do not calculate the current for any DFT calculated tip-model. We rather opt 
 All the >>fixed<< scans are _constant-height_ scans. Those should be done ~ 4 - 6 Å above the highest atom of the sample. To run a single-height scan use: [zmin, zmax>zmax+dz, dz]. For the _constant-current_ scans there is no inner procedure. You can try to run scan for at least 2 Å heights with dz between 0.1 and 0.2, save it as __xsf__ and plot it in VESTA ([[http://jp-minerals.org/vesta/en/]]) or some similar software. __But__ before you do this try to run a single _constant-height_ scan if your simulations are similar to the experiment. Unless there is some crazy behavior with contrast reverse depending on height, there is no probable way that _constant-current_ simulation would differ a lot from the _constant-height_ one. Also, since __I__ or __dIdV__ ~ _Exp(-beta z)_ you can try to plot the images in a log-scale (Not programmed in __PPSTM_simple.py__, you can use WSXM for that) to emulate the _constant-current_ scan. 
 
 You can plot the position of atoms into the __png__ figures and into the __xsf__ files, if you have geometry, which you want to plot in an __input_plot.xyz__ file. It can be >>bas<< geometry, or it can be >>xyz<< geometry with __a single empty line__ bellow the amount of atoms in the file. 
+
+## TODO :
+_(but I will probably not have time to do it any time soon. Please send me a message if something would be interesting for you, I can try to speed it up.)_
+
+- Reading input files from _VASP_, _SIESTA_, ???
+- add _d_ vs. _spd_ orbitals (tip vs. sample).
+- control and update reading procedure for _GPAW_
+- program (and test) _pd_ tip-atom orbitals for the OpenCL run on GPU.
+- automatic lowering of coefficients from __xsf__ or __cube__ files.
+
+### Contact:
+
+ondrej(dot)krejci(at)aalto(dot)fi
