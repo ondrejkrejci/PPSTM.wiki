@@ -3,21 +3,23 @@
 Written in Python 2.7 (operating language)/C++ (heavy machinery, via C_types) or optionally Python/OpenCL for run on graphics card. The later option works only for one example and is under (sleeping) development.
 
 3 compilations working and tested:
-Linux-serial -- (default)
-OpenMP parallelization -- Just change your Makefile to Makefile-OMP .
-MAC-serial -- Just change your Makefile to Makefile-mac .
+- Linux-serial -- (default)
+- OpenMP parallelization -- Just change your Makefile to Makefile-OMP .
+- MAC-serial -- Just change your Makefile to Makefile-mac .
 
 Makefiles are in **cpp/** folder.
 
 Mainly developed at: Institute of Physics of the Czech Academy of Sciences, Czech Republic [[https://www.fzu.cz/en]] ; with help from: EMPA, Switzerland [[https://www.empa.ch/web/empa/]] and Aalto University, Finland [[https://www.aalto.fi/]] .
 
 The structure of the code and how its work is explained mainly in the literature: 
+
 - __Main principle of **STM** and **dI/dV** calculations:__ Ondrej Krejčí, Prokop Hapala, Martin Ondráček, and Pavel Jelínek, Principles and simulations of high-resolution STM imaging with a flexible tip apex, Phys. Rev. B 95, 045407 – Published 6 January 2017 [[https://journals.aps.org/prb/abstract/10.1103/PhysRevB.95.045407]]
-- __Main principle of **IETS** calculations and usage of //d//-sample orbitals:__ Bruno de la Torre, Martin Švec, Giuseppe Foti, Ondřej Krejčí, Prokop Hapala, Aran Garcia-Lekue, Thomas Frederiksen, Radek Zbořil, Andres Arnau, Héctor Vázquez, and Pavel Jelínek, Submolecular Resolution by Variation of the Inelastic Electron Tunneling Spectroscopy Amplitude and its Relation to the AFM/STM Signal, Phys. Rev. Lett. 119, 166001 – Published 16 October 2017 [[https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001]]
+
+- __Main principle of **IETS** calculations and usage of **d**-sample orbitals:__ Bruno de la Torre, Martin Švec, Giuseppe Foti, Ondřej Krejčí, Prokop Hapala, Aran Garcia-Lekue, Thomas Frederiksen, Radek Zbořil, Andres Arnau, Héctor Vázquez, and Pavel Jelínek, Submolecular Resolution by Variation of the Inelastic Electron Tunneling Spectroscopy Amplitude and its Relation to the AFM/STM Signal, Phys. Rev. Lett. 119, 166001 – Published 16 October 2017 [[https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.166001]]
 
 - __More detailed description in a thesis of Ondřej Krejčí: DFT simulations of interaction of organic molecules with oriented surfaces , chapters 4 and 8. They also contain the original papers:__ [[https://dspace.cuni.cz/bitstream/handle/20.500.11956/94029/IPTX_2013_1_11320_0_423251_0_142561.pdf?sequence=1&isAllowed=y]]
 
-- __WIKI pages of the NANOSURF group (IOP ASCR) containing examples, tests and description of the files and some proceuders:__ [[https://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_stm]]
+- __WIKI pages of the NANOSURF group (IOP ASCR) containing examples, tests and description of the (input) files and some procedures:__ [[https://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_stm]]
 
 - __For simulations of images obtained with flexible tip apexes please read about the Probe Particle Model (PP-AFM), whose calculations are necessary for these types of simulations:__ [[https://github.com/ProkopHapala/ProbeParticleModel/wiki]] and [[https://nanosurf.fzu.cz/wiki/doku.php?id=probe_particle_model]]
 
@@ -25,20 +27,37 @@ For the runs with flexible tip apexes and for storing in _xsf_ and _npy_ format 
 
 ### PPSTM_simple.py
 
-- Fully automatic (closed) python script for STM and/or dIdV calculations with **stiff** single atom or **flexible** tip-apex for calculations of systems on metallic/semiconductor substrates for sample biases between (-2,+2) volts:
+- Fully automatic (closed) python script for STM and/or dIdV calculations with _stiff_ single atom or _flexible_ tip-apex for calculations of systems on metallic/semiconductor substrates for sample biases between (-2,+2) volts:
 
-You can copy this script to directory with your (DFT and/or PP-AFM) pre-calculations, set properly _ppstm_path_ to your PPSTM code (DO NOT USE > $HOME < for the path, both absolute or relative is working) and you can run the script in the folder. Later you will have a possibility to see what options you used for the calculations.
+You can copy this script to directory with your (DFT and/or PP-AFM) pre-calculations, set properly _ppstm_path_ to your PPSTM code (DO NOT USE  >> $HOME <<  for the path, both absolute or relative is working) and you can run the script in the folder. Later you will have a possibility to see what options you used for the calculations.
 
 The first part of the script contains variables that you can change, so the code would do, what you want. There is an brief explanation for each variable  at the end of the line in comments. The script should be self-explaining.
 
-The script can handle DFT inputs pre-calculated from _Fireball_, _CP2K_, _FHI-AIMS_ and _GPAW_ (in LCAO mode) codes. How to prepare those inputs is explained here: [[https://nanosurf.fzu.cz/wiki/doku.php?id=creating_inputs]] . The script was tested for first three DFT-codes (fell free to test GPAW, but it has known problems for handling **d** orbitals on the sample and if any Hydrogens are not at the end of contributing atoms).
+The script can handle DFT inputs pre-calculated from _Fireball_, _CP2K_, _FHI-AIMS_ and _GPAW_ (in LCAO mode) codes. How to prepare those inputs is explained here: [[https://nanosurf.fzu.cz/wiki/doku.php?id=creating_inputs]] . The script was tested for first three DFT-codes (fell free to test GPAW, but it has known problems for handling _d_ orbitals on the sample and if any Hydrogens are not at the end of contributing atoms).
 
-For __CP2K__ and __FHI-AIMS__ spin-polarized calculations can be handled as well. You can choose > alpha < = > up < spin, > beta < = > down <  spin or > both < spins contributing to your current.
+For _CP2K_ and _FHI-AIMS_ spin-polarized calculations can be handled as well. You can choose  >> alpha <<  =  >> up <<  spin,  >> beta <<  =  >> down <<  spin or  >> both <<  spins contributing to your current.
 
+All the Voltages are defined with respect to the sample (positive ~ empty states, negative ~ filled states) and the Fermi Level.
+
+__USE >>V-scan<< instead of >>STM<<:__ __>>STM<<__ is calculated via _rectangular integration_ = _SUM_ of single _dIdV_ for a single voltages between required voltage and zero. At the end it gives you a data for a single voltage _V-scan_, on the other hand, is basically calculating all _dIdVs_ between Vmin and Vmax ( Vmin<=0<=Vmax ), then calculates _STMs_ and gives you all of them. You'll therefore have everything between Vmin and Vmax in a single run. If an experimentalist asks you about an image on 1.5 V I would perform V-scan between 0 and 2 V and then looked at the image and compare -- it is possible, that either gap, either the Farmi Level either some state is at wrong energy from your DFT calculations and therefore better STM image can be found on slightly different voltage. (Finally if you want to go over +-2V you have to adjust your cut_min and cut_max accordingly and especially in positive voltage pray, that your God of DFT makes your electronic structure of empty states far above the Fermi Level reasonable.)
+ 
 Various Periodic Boundary Conditions (PBC) can be used, but beware:
 
-_i)_ the script cannot use multiple **k-points** (it can read only **Gamma** **k**-point data), therefore that used supercell has to be big enough so the **Gamma** point will describe the electronic state of your sample properly.
+_i)_ the script cannot use multiple _k-points_ (it can read only _Gamma_ _k_-point data), therefore that used supercell has to be big enough so the _Gamma_ point will describe the electronic state of your sample properly.
 
-_ii)_ The script do not fold the scanning points into the original cell, therefore you can (sometimes) find the > ends < of your geometry with > boundary effects < taking place there. If electronic structure is right_ (!), those effect cannot penetrate inside into the inner part of the original super cell, but they affect couple of Å nearby the end of geometry.  
+_ii)_ The script do not fold the scanning points into the original cell, therefore you can (sometimes) find the >> ends << of your geometry with >> boundary effects << taking place there. If electronic structure is right (!), those effect cannot penetrate inside into the inner part of the original super cell, but they affect couple of Å nearby the end of geometry.  
 
-_iii)_ If electronic structure is OK you can: a) enlarge the amount of multiplied cells and use the inner part or TO BE CONTINUED ...
+_iii)_ If electronic structure is OK you can: a) enlarge the amount of multiplied cells and use the inner part only (possible with the PPSTM_simply.py script). Or b) come up with procedure that will fold the positions into the original supercell (not written yet, one of the TODO goals).
+
+Orbitals of the sample are not directly connected with used _LCAO basis-set_ of your DFT calculations. Even though you can use very big basis set for any element, the __PPSTM code__ uses only _valence_ orbitals. Therefore you can use only _sp_ sample orbitals, if your top-most atoms (those which are contributing to the current) are up to 3rd period of elements (even though i.e. you are using _spd_ basis-set orbitals in __Fireball__.) Since _d_ orbitals of the sample decays to the vacuum faster, than _sp_ orbitals, they are >> dampened << using constant rescaling of 0.2. (The factor is taken from comparison of _FHI-AIMS_ _s_ and _d_ orbitals  in the far away. The rescaling is not ideal, but different DFT codes uses different decays for various elements, therefore we found no other simple general rule within philosophy of this code.) Usage of _sp_ orbitals is 2x faster than _spd_ and more tip-atom orbitals are programmed. You can also investigate the difference between _sp_ and _spd_ via comparing tip_orb =  >> s <<  dIdV scans for a single height in your calculations.
+
+Outputs can be in:
+- _grayscale_ __png__ images -- 2D for each height.
+- WSxM __xyz__ files -- 2D for each height.
+- 3D __XSF__ files with full stack of data.
+- 3D machine readable __npy__ files with full stack of data.
+
+Outputs can be for different heights, voltages, scanning techniques (STM or dIdV) and tip-atom orbitals:
+
+Tip atom orbitals are: _s_, _px_ and _py_, _pz_, _dz2_, _dxz_ and _dyz_. The two last options works only for _sp_ orbitals of the sample, while the first three are working with both _sp_ and _spd_ orbitals of the sample.
+
