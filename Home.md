@@ -41,7 +41,7 @@ For the runs with flexible tip apexes and for storing in _xsf_ and _npy_ format 
 
 - Fully automatic (closed) python script for STM and/or dIdV calculations with _stiff_ single atom or _flexible_ tip-apex for calculations of systems on metallic/semiconductor substrates for sample biases between (-2,+2) volts:
 
-You can copy this script to directory with your (DFT and/or PP-AFM) pre-calculations, set properly _ppstm_path_ to your PPSTM code (DO NOT USE  >> $HOME <<  for the path, both absolute or relative is working) and you can run the script in the folder. Later you will have a possibility to see what options you used for the calculations.
+You can copy this script to directory with your (DFT and/or PP-AFM) pre-calculations, set properly _ppstm_path_ to your PPSTM code (DO NOT USE  `$HOME`  for the path, still both absolute or relative is working) and you can run the script in the folder. Later you will have a possibility to see what options you used for the calculations.
 
 The first part of the script contains variables that you can change, so the code would do, what you want. There is an brief explanation for each variable  at the end of the line in comments. The script should be self-explaining.
 
@@ -54,6 +54,8 @@ The script can handle DFT inputs pre-calculated from _Fireball_, _CP2K_, _FHI-AI
 For _CP2K_ and _FHI-AIMS_ spin-polarized calculations can be handled as well. You can choose  >> alpha <<  =  >> up <<  spin,  >> beta <<  =  >> down <<  spin or  >> both <<  spins contributing to your current.
 
 ### Types of calculations/scans:
+
+__didv__ - single dI/dV (conductance) calculation at the energy (relative to the Fermi Level) given by _V_ .
 
 __USE >>V-scan<< instead of >>STM<<:__ __>>STM<<__ is calculated via _rectangular integration_ = _SUM_ of single _dIdV_ for a single voltages between required voltage and zero. At the end it gives you a data for a single voltage _V-scan_, on the other hand, is basically calculating all _dIdVs_ between Vmin and Vmax ( Vmin<=0<=Vmax ), then calculates _STMs_ and gives you all of them. You'll therefore have everything between Vmin and Vmax in a single run. If an experimentalist asks you about an image on 1.5 V I would perform V-scan between 0 and 2 V and then looked at the image and compare -- it is possible, that either gap, either the Farmi Level either some state is at wrong energy from your DFT calculations and therefore better STM image can be found on slightly different voltage. (Finally if you want to go over +-2V you have to adjust your cut_min and cut_max accordingly and especially in positive voltage pray, that your God of DFT makes your electronic structure of empty states far above the Fermi Level reasonable.)
 
