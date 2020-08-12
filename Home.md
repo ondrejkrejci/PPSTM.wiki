@@ -1,17 +1,21 @@
 # Probe Particle Scanning Tunnelling Microscopy (PPSTM) simulation package:
 
-Written in Python 2.7 (operating language)/C++ (heavy machinery, via C_types) or optionally Python/OpenCL for run on graphics card. The later option works only for one example and is under (sleeping) development.
+Written in Python 3 (operating language)/C++ (heavy machinery, via C_types) or optionally Python/OpenCL for run on graphics card. The later option works only for one example and is under (sleeping) development.
 
-3 compilations working and tested:
-- Linux-serial -- (default)
-- OpenMP parallelization -- Just change your Makefile to Makefile-OMP .
-- MAC-serial -- Just change your Makefile to Makefile-mac .
+2 OS compilations working and tested:
+- Linux -- compilation should work automatically with usage of _g++_ compiler
+- MAC   -- OS set automatically, _g++-9_ set as default; adapt your makefile in **cpp/** folder and/or your (MCC) compiler using [this](https://github.com/ProkopHapala/ProbeParticleModel/wiki/MAC-Users).
+- Windows not tested, please [contact](https://github.com/ondrejkrejci/PPSTM/wiki#contact) us, if you run into problems.
 
-Makefiles are in **cpp/** folder.
+Serial or OpenMP parallelisation:
+- Decided automatically depending on the system `OMP_NUM_THREADS` variable -- if it is _1_, or _not set_, then serial ; otherwise OpenMP.
+- Code is compiled each time it is run,   
 
-Mainly developed at: Institute of Physics of the Czech Academy of Sciences, Czech Republic [[https://www.fzu.cz/en]] ; with help from: EMPA, Switzerland [[https://www.empa.ch/web/empa/]] and Aalto University, Finland [[https://www.aalto.fi/]] .
+Makefile is in **cpp/** folder.
 
-The structure of the code and how its work is explained mainly in the literature: 
+Mainly developed at: [Nanosurf Group, Institute of Physics of the Czech Academy of Sciences, Czech Republic](https://nanosurf.fzu.cz) and [SIN group, Aalto University, Finland](https://www.aalto.fi/en/department-of-applied-physics/surfaces-and-interfaces-at-the-nanoscale-sin); with help from: [Nanotech@surface Laboratory, EMPA, Switzerland](https://www.empa.ch/web/s205).
+
+The structure of the code and how it works is explained mainly in the literature: 
 
 - __Main principle of **STM** and **dI/dV** calculations:__ Ondrej Krejčí, Prokop Hapala, Martin Ondráček, and Pavel Jelínek, Principles and simulations of high-resolution STM imaging with a flexible tip apex, Phys. Rev. B 95, 045407 – Published 6 January 2017 [[https://journals.aps.org/prb/abstract/10.1103/PhysRevB.95.045407]]
 
