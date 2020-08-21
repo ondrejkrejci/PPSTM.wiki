@@ -109,9 +109,9 @@ You can plot the position of atoms into the __png__ figures and into the __xsf__
 
 ### Software requirements
 
-- Python 3.7 with following packages: PyQt5, numpy, matplotlib
+- `Python 3.7` with following packages: `PyQt5`, `numpy`, `matplotlib`
 
-- Depending on your default compiler you might need to change it inside ./cpp/Makefile, lines 2-3, from g++ to g++-10/g++-9 (depending on your installed g++)
+- Depending on your default compiler you might need to change it inside `./cpp/Makefile`, lines 2-3, from `g++` to `g++-10/g++-9`(depending on your installed g++)
 
 ### Usage
 
@@ -130,35 +130,35 @@ Now proceed with the following steps:
 
 #### INPUT PART
 
-- choose required parameters for: codes, sample orbital, spin and pbc (unless you are fine with defaults)
+- choose required parameters for: `codes`, `sample orbital`, `spin` and `pbc` (unless you are fine with defaults)
 
-- Give 'Input files path' which is a path to your directory with necessary data
+- Give `Input files path` which is a path to your directory with necessary data
 
-- Give the name of geometry file, together with extension e.g. input.xyz
+- Give the name of `geometry file`, together with extension e.g. `input.xyz.`
     
 - Give CP2K/GPAW name
 
 All the parameters in this section are necessary. You can't leave a blank window.
 
-- Click Import ~ without importing, you won't be able to run the program
+- Click `Import` ~ without importing, you won't be able to run the program
     
-Last line of the output should print: "energies prepared, coeffecients read"
+Last line of the output should print: `energies prepared, coeffecients read`
 
 ![](IMG/inputEx.png)
 ![](IMG/coefficients_read.png)
 
 #### RUNNING OPTIONS PART
 
-- Next steps involve choosing parameters. You can leave some defaults if that is suitable.
+- Next steps involve choosing parameters. You can leave defaults if that is suitable.
 
-- click Run
+- click `Run`.
 
 Comments:
         
-- there are 3 options for 'scan type': 'didv', 'states' and 'v-scan'. The default 'v-scan' is preferred, since it allows you to see all didv and STM maps for <V,0> interval.
+- there are 3 options for `scan type`: `didv`, `states` and `v-scan`. The default `v-scan` is preferred, since it allows you to see all didv and STM maps for <V,0> interval.
 
 
-Now the main part of PPSTM code will run and the program will plot the first image. (By default it is: didv, height:0 , voltage: 0. You can change that before clicking Run if you want).
+Now the main part of PPSTM code will run and the program will plot the first image. (By default it is: `didv`, `height:0` , `voltage: 0`. You can change that before clicking `Run` if you want).
 
 ![](IMG/final_output.png)
 
@@ -166,19 +166,19 @@ Now the main part of PPSTM code will run and the program will plot the first ima
 
 You can now change the plotted map with the following steps:
         
-- choose map type
-- choose height and voltage index
-- click show
+- choose `map type`
+- choose `height` and `voltage` index
+- click `Show`
 
 ![](IMG/showImage.png)
 
-You will see that the title of the plot changed to your chosen map parameters.
+You will see that the title of the plot changed to display your chosen map parameters.
 
-You can now save the image or the calculated data with the 'save image' and 'save data' buttons respectively. 
+You can now save the image or the calculated data with the `save image` and `save data` buttons respectively. 
 
-In order to save your chosen parameters (from both input part and running options part) you can click 'save options' button. 
+In order to save your chosen parameters (from both input part and running options part) you can click `save options` button. 
 
-Now you can load those saved options again with the 'Load options button'.
+Now you can load those saved options again with the `Load options` button.
 
 #### RELAXED SCAN
 
@@ -187,7 +187,7 @@ Make sure you are in PPSTM directory and run:
 
 `> ./install_PPAFM.sh`
 
-If you needed before to change the compiler inside Makefile, you need to do it again inside PPAFM directory. Again, in PPAFM/cpp/Makefile, change g++ to g++-9/g++-10, depending on your installed compiler.
+If you needed before to change the compiler inside Makefile, you need to do it again inside PPAFM directory. Again, in `PPAFM/cpp/Makefile`, change `g++` to `g++-9/g++-10`, depending on your installed compiler.
 
 #### ADVANCED OPTIONS
 
@@ -196,9 +196,9 @@ you can find the main code in PPSTM/pyPPSTM/guiMethods.py.
 
 __Functions inside guiMethods.py:__
 
-- imported() ~ code inside this function runs when you click import button. 
+- `imported()` ~ code inside this function runs when you click import button. 
 
-- newPPSTM_simple() ~ this corresponds to button Run and it calculates the main results.
+- `newPPSTM_simple()` ~ this corresponds to button Run and it calculates the main results.
     
 ## TODO :
 _(but I will probably not have time to do it any time soon. Please send me a message if something would be interesting for you, I can try to speed it up.)_
