@@ -14,6 +14,7 @@
    - [Advanced features](https://github.com/ondrejkrejci/PPSTM/wiki#advanced-features)
    - [Tip model and its orbitals](https://github.com/ondrejkrejci/PPSTM/wiki#tip-model-and-its-orbitals)
    - [Atoms model plotting](https://github.com/ondrejkrejci/PPSTM/wiki#atoms-model-plotting)
+   - [GUI for PPSTM code](https://github.com/ondrejkrejci/PPSTM/wiki#GUI-for-PPSTM-code)
  - [TODO](https://github.com/ondrejkrejci/PPSTM/wiki#todo-)
  - [Contact](https://github.com/ondrejkrejci/PPSTM/wiki#contact)
 
