@@ -16,13 +16,13 @@ Serial or OpenMP parallelisation:
 Makefile is in **cpp/** folder.
 
 GUI for more user friendly exeperience:
-- In order to run the interface clone the repository using:
+- In order to run the interface, clone the repository using:
 `> git clone https://github.com/ondrejkrejci/PPSTM.git`
-- And follow the instructions from the full descrtipion of GUI [here](https://github.com/ondrejkrejci/PPSTM/wiki#GUI-for-PPSTM-code)
+- And follow the instructions from the full descrtipion of [GUI](https://github.com/ondrejkrejci/PPSTM/wiki#GUI-for-PPSTM-code)
 
 ### Software requirements
 
-- `Python 3.7` with following packages:`Numpy`, `matplotlib` and `PyQt5`(for [GUI](https://github.com/ondrejkrejci/PPSTM/wiki#GUI-for-PPSTM-code))
+- `Python 3.7` with following packages:`Numpy`, `matplotlib` and `PyQt5`(for GUI)
 
 ## Developers:
 
@@ -118,7 +118,7 @@ You can plot the position of atoms into the __png__ figures and into the __xsf__
 
 ### Usage
 
-After cloning the repository follow these steps: 
+After cloning the [repository](https://github.com/ondrejkrejci/PPSTM/wiki#compilation-and-overview): 
 
 - Go to PPSTM directory
 - run `> python GUI.py`
@@ -127,9 +127,9 @@ Following interface should appear:
 
 ![](IMG/mainGui.png)
     
-Now proceed with the following steps:
+Now proceed with filling out all the necessary fields:
 
-#### INPUT PART
+### INPUT PART
 
 - choose required parameters for: `codes`, `sample orbital`, `spin` and `pbc` (unless you are fine with defaults)
 
@@ -143,12 +143,12 @@ All the parameters in this section are necessary. You can't leave a blank window
 
 - Click `Import` ~ without importing, you won't be able to run the program
     
-Last line of the output should print: `energies prepared, coeffecients read`
+If everything went correct, last line of the output should print: `energies prepared, coeffecients read`
 
 ![](IMG/inputEx.png)
 ![](IMG/coefficients_read.png)
 
-#### RUNNING OPTIONS PART
+### RUNNING OPTIONS PART
 
 - Next steps involve choosing parameters. You can leave defaults if that is suitable.
 
@@ -163,7 +163,7 @@ Now the main part of PPSTM code will run and the program will plot the first ima
 
 ![](IMG/final_output.png)
 
-#### PLOTTING PART
+### PLOTTING PART
 
 You can now change the plotted map with the following steps:
         
@@ -181,7 +181,7 @@ In order to save your chosen parameters (from both input part and running option
 
 Now you can load those saved options again with the `Load options` button.
 
-#### RELAXED SCAN
+### RELAXED SCAN
 
 In order to run relaxed scan you need to install PPAFM code.
 Make sure you are in PPSTM directory and run:
@@ -190,7 +190,7 @@ Make sure you are in PPSTM directory and run:
 
 If you needed before to change the compiler inside Makefile, you need to do it again inside PPAFM directory. Again, in `PPAFM/cpp/Makefile`, change `g++` to `g++-9/g++-10`, depending on your installed compiler.
 
-#### ADVANCED OPTIONS
+### ADVANCED OPTIONS
 
 If you require to change other parameters e.g. lvs, cut_atoms,
 you can find the main code in PPSTM/pyPPSTM/guiMethods.py.
