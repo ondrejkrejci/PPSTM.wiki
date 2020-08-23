@@ -15,13 +15,14 @@ Serial or OpenMP parallelisation:
 
 Makefile is in **cpp/** folder.
 
-Clone GitHub repository using
-
+GUI for more user friendly exeperience:
+- In order to run the interface clone the repository using:
 `> git clone https://github.com/ondrejkrejci/PPSTM.git`
+- And follow the instructions from the full descrtipion of GUI [here](https://github.com/ondrejkrejci/PPSTM/wiki#GUI-for-PPSTM-code)
 
 ### Software requirements
 
-- `Python 3.7` with following packages:`Numpy`, `matplotlib` and `PyQt5`(for GUI)
+- `Python 3.7` with following packages:`Numpy`, `matplotlib` and `PyQt5`(for [GUI](https://github.com/ondrejkrejci/PPSTM/wiki#GUI-for-PPSTM-code))
 
 ## Developers:
 
