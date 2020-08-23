@@ -15,6 +15,14 @@ Serial or OpenMP parallelisation:
 
 Makefile is in **cpp/** folder.
 
+Clone GitHub repository using
+
+`> git clone https://github.com/ondrejkrejci/PPSTM.git`
+
+### Software requirements
+
+- `Python 3.7` with following packages:`Numpy`, `matplotlib` and `PyQt5`(for GUI)
+
 ## Developers:
 
 Mainly developed at: [Nanosurf Group, Institute of Physics of the Czech Academy of Sciences, Czech Republic](https://nanosurf.fzu.cz) and [SIN group, Aalto University, Finland](https://www.aalto.fi/en/department-of-applied-physics/surfaces-and-interfaces-at-the-nanoscale-sin); with help from: [Nanotech@surface Laboratory, EMPA, Switzerland](https://www.empa.ch/web/s205).
@@ -107,19 +115,11 @@ You can plot the position of atoms into the __png__ figures and into the __xsf__
 
 ## GUI for PPSTM code
 
-### Software requirements
-
-- `Python 3.7` with following packages: `PyQt5`, `numpy`, `matplotlib`
-
-- Depending on your default compiler you might need to change it inside `./cpp/Makefile`, lines 2-3, from `g++` to `g++-10/g++-9`(depending on your installed g++)
-
 ### Usage
 
-Clone GitHub repository using
+After cloning the repository follow these steps: 
 
-`> git clone https://github.com/ondrejkrejci/PPSTM.git`
-
-- Now go to PPSTM directory
+- Go to PPSTM directory
 - run `> python GUI.py`
 
 Following interface should appear:
