@@ -214,17 +214,22 @@ You can now change the plotted map with the following steps:
 
 You will see that the title of the plot changed to display your chosen map parameters.
 
+![](IMG/changedPlot.png)
+
 You can now save the image or the calculated data with the `save image` and `save data` buttons respectively. 
 
-    - After clicking the button, in both cases the saving file window will pop up.
-    - You can save the image as `.png` file.
-    - In order to save the data, you can choose `.xsf`, `.npy` or `.xyz` extension for it. 
-    - By default, in both cases the name of the saved file consists of data such as: _map type_, _tip type_, _WF value_, _eta value_, _height_ and _voltage index_.
+- After clicking the button, in both cases the saving file window will pop up.
+- You can save the image as `.png` file.
+- In order to save the data, you can choose `.xsf`, `.npy` or `.xyz` extension for it. 
+- By default, in both cases the name of the saved file consists of data such as: _map type_, _tip type_, _WF value_, _eta value_, _height_ and _voltage index_.
 
 In order to save your chosen parameters (from both input part and running options part) you can click `save options` button. 
 
+- The options will be saved as `.txt` file with each parameter listed on a new line. You can write your comments into this file by making a new line and beginning a comment with `#`.
 
-Now you can load those saved options again with the `Load options` button.
+  ![](IMG/savedOptions)
+
+`Load options` button lets you load those saved options back into the GUI. After clicking, the file browser will pop up. You just need to select the file with your saved options and click enter.
 
 ### RELAXED SCAN
 
