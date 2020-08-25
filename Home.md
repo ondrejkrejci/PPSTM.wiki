@@ -150,19 +150,34 @@ If everything went correct, last line of the output should print: `energies prep
 
 ### RUNNING OPTIONS PART
 
-- 1st line: format, K, Q
+- 1st line: _format_, _K_, _Q_
 
   ![](IMG/line1.png)
 
   Those parameters are used for relaxed scan (i.e. tip type = relaxed) for which you need to have pre-calculated tip-positions in `Kx.xxQx.xx/PPpos_*.xsf or .npy`  files. 
 
-  Format ~ choose if you need tip-positions as `.xsf` or `.npy` files.
+  `Format` ~ choose if you need tip-positions as `.xsf` or `.npy` files.
 
-  K ~ radial stiffness 
+  `K` ~ radial stiffness 
 
-  Q ~ charge
-  
+  `Q` ~ charge
+
   Both Q and K are used for PPAFM calculations.
+
+- Following 3 lines of parameters are necessary for creating rectangular cuboid grid.  0, 0, 0 is the beginning of the eucleid system. The height of the scan should be about 4-6 Å above the heighest atom of your system.
+
+![](IMG/cuboid.png)
+
+- Next 3 lines consist of parameters for the simulation.
+  
+  ![](IMG/simulation.png)
+  
+  `Scan type` ~ preferable _v-scan_ since it gives you access to both _didv_ and _STM_ maps for plotting
+
+  `Eta` ~ Width of the Lorentzian function for energy smearing. Deppending on system it can reach various values: for single molecular orbital very low number – 1e-6 eV; For standard slabs – 0.05-0.1 eV; For low layered or small slabs – 0.3-0.5 eV.
+
+  `WF_decay` ~ Describes how the Workfunction (barrier and therefore tunneling decay) is changing with increasing/decreasing voltage for each dI/dV step; 1.0 – the change of the tunneling decay scales with the voltage (at V=1.0 is WF=4.0 eV); 0.0 – no change with the voltage.
+  
 
 - click `Run`.
 
