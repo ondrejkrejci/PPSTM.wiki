@@ -190,7 +190,7 @@ If everything went correct, last line of the output should print: `energies prep
 
   `Tip type` ~ _fixed_/_relaxed_, corresponds to fixed or relaxed scan.
 
-- click `Run`.
+- Now click `Run`.
 
 Now the main part of PPSTM code will run and the program will plot the first image. (By default it is: `didv`, `height:0` , `voltage: 0`. You can change that before clicking `Run` if you want).
 
@@ -200,9 +200,15 @@ Now the main part of PPSTM code will run and the program will plot the first ima
 
 You can now change the plotted map with the following steps:
         
-- choose `map type`
+- choose `map type`: _STM_/_didv_
+  
+  _STM_ is only available if the scan type was chosen to be _v-scan_. 
+
 - choose `height` and `voltage` index
-- click `Show`
+
+  Voltage index corresponds to different voltages if scan type was chosen to be _v-scan_ or _states_. 
+
+- Now click `Show`
 
 ![](IMG/showImage.png)
 
@@ -210,7 +216,13 @@ You will see that the title of the plot changed to display your chosen map param
 
 You can now save the image or the calculated data with the `save image` and `save data` buttons respectively. 
 
+    - After clicking the button, in both cases the saving file window will pop up.
+    - You can save the image as `.png` file.
+    - In order to save the data, you can choose `.xsf`, `.npy` or `.xyz` extension for it. 
+    - By default, in both cases the name of the saved file consists of data such as: _map type_, _tip type_, _WF value_, _eta value_, _height_ and _voltage index_.
+
 In order to save your chosen parameters (from both input part and running options part) you can click `save options` button. 
+
 
 Now you can load those saved options again with the `Load options` button.
 
