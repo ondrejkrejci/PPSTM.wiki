@@ -192,7 +192,7 @@ If everything went correct, last line of the output should print: `energies prep
 
 - Now click `Run`.
 
-Now the main part of PPSTM code will run and the program will plot the first image. (By default it is: `didv`, `height:0` , `voltage: 0`. You can change that before clicking `Run` if you want).
+The main part of PPSTM code will run and the program will plot the first image. (By default it is: `didv`, `height:0` , `voltage: 0`. You can change that before clicking `Run` if you want).
 
 ![](IMG/final_output.png)
 
@@ -200,7 +200,7 @@ Now the main part of PPSTM code will run and the program will plot the first ima
 
 You can now change the plotted map with the following steps:
         
-- choose `map type`: _STM_/_didv_
+- choose `map type`: _STM_ / _didv_
   
   _STM_ is only available if the scan type was chosen to be _v-scan_. 
 
@@ -227,9 +227,9 @@ In order to save your chosen parameters (from both input part and running option
 
 - The options will be saved as `.txt` file with each parameter listed on a new line. You can write your comments into this file by making a new line and beginning a comment with `#`.
 
-  ![](IMG/savedOptions)
+  ![](IMG/savedOptions.png)
 
-`Load options` button lets you load those saved options back into the GUI. After clicking, the file browser will pop up. You just need to select the file with your saved options and click enter.
+`Load options` button lets you load those saved options back into the GUI. After clicking it, the file browser will pop up. You just need to select the file with your saved options and click enter.
 
 ### RELAXED SCAN
 
