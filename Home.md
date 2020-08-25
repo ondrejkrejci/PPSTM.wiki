@@ -150,7 +150,14 @@ If everything went correct, last line of the output should print: `energies prep
 
 ### RUNNING OPTIONS PART
 
-- Next steps involve choosing parameters. You can leave defaults if that is suitable.
+- 1st line: format, K, Q
+  ![](IMG/line1.png)
+  Those parameters are used for relaxed scan (i.e. tip type = relaxed) for which you need to have pre-calculated tip-positions in `Kx.xxQx.xx/PPpos_*.xsf or .npy`  files. 
+
+  Format ~ choose if you need tip-positions as `.xsf` or `.npy` files.
+  K ~ radial stiffness 
+  Q ~ charge
+  Both Q and K are used for PPAFM calculations.
 
 - click `Run`.
 
