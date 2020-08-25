@@ -133,7 +133,15 @@ Now proceed with filling out all the necessary fields:
 
 - choose required parameters for: `codes`, `sample orbital`, `spin` and `pbc` (unless you are fine with defaults)
 
-- Give `Input files path` which is a path to your directory with necessary data
+  `codes` ~ You can choose form `Fireball`, `FHI-AIMS`, `CP2K` and `GPAW`.
+
+  `sample orbital` ~ either `sp` or `spd`.
+
+  `spin` ~ none for spin-polarized calculations; up, down or both for spin-polarized calculations
+
+  `pbc` ~ Affects only calculations of L-J poetential. The code is always periodic from the nature of its design: PBC False means nPBC 0 0 0 ; PBC True means read nPBC parameter.
+
+- Give `Input files path` which is a path to your directory with necessary data: DFT pre-calculated eigen-energies and eigen-vectors and geometry.
 
 - Give the name of `geometry file`, together with extension e.g. `input.xyz.`
     
@@ -184,7 +192,7 @@ If everything went correct, last line of the output should print: `energies prep
 
   `tip orb s` ~ contribution to the tunneling to/from s orbital on the PP.
 
-  `tip orb pxy` ~ contribution to the tunneling to/from tilting px and py orbitals on the PP.
+  `tip orb pxy` ~ contribution to the tunneling to/from non-tilting px and py orbitals on the PP. (`px contribution = py contribution = tip orb pxy /2`)
 
   `OMP_NUM_THREADS` ~ number of cpu cores for OMP paralelization: ncpu = 1 -- serial compilation & calculations; if ncpu > 1, then OMP paralel recompilation is used and C++ calculations are running on more cores.
 
