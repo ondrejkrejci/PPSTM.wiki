@@ -166,25 +166,31 @@ If everything went correct, last line of the output should print: `energies prep
 
 - Following 3 lines of parameters are necessary for creating rectangular cuboid grid.  0, 0, 0 is the beginning of the eucleid system. The height of the scan should be about 4-6 Å above the heighest atom of your system.
 
-![](IMG/cuboid.png)
+  ![](IMG/cuboid.png)
 
 - Next 3 lines consist of parameters for the simulation.
   
   ![](IMG/simulation.png)
   
-  `Scan type` ~ preferable _v-scan_ since it gives you access to both _didv_ and _STM_ maps for plotting
+  `Scan type` ~ there are 3 options: `didv`, `states` and `v-scan`. The default `v-scan` is preferred, since it allows you to see all didv and STM maps for <V,0> interval.
 
   `Eta` ~ Width of the Lorentzian function for energy smearing. Deppending on system it can reach various values: for single molecular orbital very low number – 1e-6 eV; For standard slabs – 0.05-0.1 eV; For low layered or small slabs – 0.3-0.5 eV.
 
   `WF_decay` ~ Describes how the Workfunction (barrier and therefore tunneling decay) is changing with increasing/decreasing voltage for each dI/dV step; 1.0 – the change of the tunneling decay scales with the voltage (at V=1.0 is WF=4.0 eV); 0.0 – no change with the voltage.
   
+  `V(min), Vmax` ~ aplied sample bias = (energy vs. the Fermi Level in eV).
+
+  `dv` ~ It's a step between single dIdV calculations in case of V-scan. dV~eta.
+
+  `tip orb s` ~ contribution to the tunneling to/from s orbital on the PP.
+
+  `tip orb pxy` ~ contribution to the tunneling to/from tilting px and py orbitals on the PP.
+
+  `OMP_NUM_THREADS` ~ number of cpu cores for OMP paralelization: ncpu = 1 -- serial compilation & calculations; if ncpu > 1, then OMP paralel recompilation is used and C++ calculations are running on more cores.
+
+  `Tip type` ~ _fixed_/_relaxed_, corresponds to fixed or relaxed scan.
 
 - click `Run`.
-
-Comments:
-        
-- there are 3 options for `scan type`: `didv`, `states` and `v-scan`. The default `v-scan` is preferred, since it allows you to see all didv and STM maps for <V,0> interval.
-
 
 Now the main part of PPSTM code will run and the program will plot the first image. (By default it is: `didv`, `height:0` , `voltage: 0`. You can change that before clicking `Run` if you want).
 
