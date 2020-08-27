@@ -125,7 +125,7 @@ After cloning the [repository](https://github.com/ondrejkrejci/PPSTM/wiki#compil
 
 Following interface should appear:
 
-![](IMG/mainGui.png)
+  ![](IMG/mainGui.png)
     
 Now proceed with filling out all the necessary fields:
 
@@ -153,8 +153,8 @@ All the parameters in this section are necessary. You can't leave a blank window
     
 If everything went correct, last line of the output should print: `energies prepared, coeffecients read`
 
-![](IMG/inputEx.png)
-![](IMG/coefficients_read.png)
+  ![](IMG/inputEx.png)
+  ![](IMG/coefficients_read.png)
 
 ### RUNNING OPTIONS PART
 
@@ -202,7 +202,7 @@ If everything went correct, last line of the output should print: `energies prep
 
 The main part of PPSTM code will run and the program will plot the first image. (By default it is: `didv`, `height:0` , `voltage: 0`. You can change that before clicking `Run` if you want).
 
-![](IMG/final_output.png)
+  ![](IMG/final_output.png)
 
 ### PLOTTING PART
 
@@ -218,11 +218,11 @@ You can now change the plotted map with the following steps:
 
 - Now click `Show`
 
-![](IMG/showImage.png)
+  ![](IMG/showImage.png)
 
 You will see that the title of the plot changed to display your chosen map parameters.
 
-![](IMG/changedPlot.png)
+  ![](IMG/changedPlot.png)
 
 You can now save the image or the calculated data with the `save image` and `save data` buttons respectively. 
 
@@ -250,8 +250,7 @@ If you needed before to change the compiler inside Makefile, you need to do it a
 
 ### ADVANCED OPTIONS
 
-If you require to change other parameters e.g. lvs, cut_atoms,
-you can find the main code in PPSTM/pyPPSTM/guiMethods.py.
+If you require to change other parameters, you can inspect them inside pyPPSTM/guiMethods.py
 
 __Functions inside guiMethods.py:__
 
