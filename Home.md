@@ -131,25 +131,31 @@ Now proceed with filling out all the necessary fields:
 
 ### INPUT PART
 
-- choose required parameters for: `codes`, `sample orbital`, `spin` and `pbc` (unless you are fine with defaults)
+Give requiered input parameters. All the fields in this section are necessary.
 
-  `codes` ~ You can choose form `Fireball`, `FHI-AIMS`, `CP2K` and `GPAW`.
+  - `codes` ~ You can choose form `Fireball`, `FHI-AIMS`, `CP2K` and `GPAW`
 
-  `sample orbital` ~ either `sp` or `spd`.
+  - `sample orbital` ~ either `sp` or `spd`
 
-  `spin` ~ none for spin-polarized calculations; up, down or both for spin-polarized calculations
+  - `spin` ~ none for spin-polarized calculations; up, down or both for spin-polarized calculations
 
-  `pbc` ~ Affects only calculations of L-J poetential. The code is always periodic from the nature of its design: PBC False means nPBC 0 0 0 ; PBC True means read nPBC parameter.
+  - `pbc` ~ Affects only calculations of L-J poetential. The code is always periodic from the nature of its design: PBC False means nPBC 0 0 0 ; PBC True means read nPBC parameter
 
-- Give `Input files path` which is a path to your directory with necessary data: DFT pre-calculated eigen-energies and eigen-vectors and geometry.
+  - `lvs` ~ 2D lattice vectors, works as 2D array e.g. [[ax,ay],[bx,by]] or a file e.g. _input.lvs_
 
-- Give the name of `geometry file`, together with extension e.g. `input.xyz.`
+  - Give `Input files path` which is a path to your directory with necessary data: DFT pre-calculated eigen-energies and eigen-vectors and geometry
+
+  - Give the name of `geometry file`, together with extension e.g. `input.xyz.`
     
-- Give CP2K/GPAW name
+  - Give CP2K/GPAW ~ name used in CP2K calculations or GPAW calc
 
-All the parameters in this section are necessary. You can't leave a blank window.
+  - `cut_at` ~ number of atoms that contribute to the tunneling (-1 = all atoms)
 
-- Click `Import` ~ without importing, you won't be able to run the program
+  - `lower_atoms` ~ works as 1D array of integers; [] = None -- No atoms has lowered hopping; be aware python numbering occurs here: [0] - means lowering of the 1st atom; [0,1,2,3] -- lowering of 1st 4 atoms ...
+
+  - `lower_coefs` ~ works as 1D array of floats; [] = None -- No lowering of the hoppings; [0.5] -- lowering of the 1st atom hopping to 0.5; [0.5,0.5,0.5,0.5] -- lowering of 1st 4 atoms to 0.5 ... 
+
+Now click `Import` ~ without importing, you won't be able to run the program.
     
 If everything went correct, last line of the output should print: `energies prepared, coeffecients read`
 
