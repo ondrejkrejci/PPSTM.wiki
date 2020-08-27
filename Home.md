@@ -127,7 +127,6 @@ Following interface should appear:
 
   ![](IMG/mainGui.png)
     
-Now proceed with filling out all the necessary fields:
 
 ### EXAMPLE
 
@@ -141,6 +140,8 @@ Inside the test folder you will find the already saved GUI options for this test
 - Now click `Run`
 
 You've successfully run the simulation and plotted the image.
+
+Below you will find more detailed description of each GUI section with the instructions.
 
 ### INPUT PART
 
