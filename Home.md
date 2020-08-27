@@ -116,9 +116,9 @@ You can plot the position of atoms into the __png__ figures and into the __xsf__
 
 ## GUI for PPSTM code
 
-### Usage
+### USAGE
 
-After cloning the [repository](https://github.com/ondrejkrejci/PPSTM/wiki#compilation-and-overview): 
+After cloning the repository and [compilation](https://github.com/ondrejkrejci/PPSTM/wiki#compilation-and-overview): 
 
 - Go to PPSTM directory
 - run `> python GUI.py`
@@ -128,6 +128,19 @@ Following interface should appear:
   ![](IMG/mainGui.png)
     
 Now proceed with filling out all the necessary fields:
+
+### EXAMPLE
+
+In the PPSTM/tests/ directory you can find folders with testing data e.g.`4N-coronene`.
+Inside the test folder you will find the already saved GUI options for this test: _4nCoroneneOpt.txt_
+
+- Now, having GUI in front of you, click `Load options`, go to the test's directory and choose _.txt_ file with options. Everything is pre-set and should run without bugs
+
+- After loading the options, click `Import` button. Wait for the terminal to say _energies prepared, coeffecients read_
+
+- Now click `Run`
+
+You've successfully run the simulation and plotted the image.
 
 ### INPUT PART
 
@@ -186,7 +199,7 @@ If everything went correct, last line of the output should print: `energies prep
   
   ![](IMG/simulation.png)
   
-  `Scan type` ~ there are 3 options: `didv`, `states` and `v-scan`. The default `v-scan` is preferred, since it allows you to see all didv and STM maps for <V,0> interval
+  `Scan type` ~ there are 3 options: `didv`, `states` and `v-scan`. The default `v-scan` is preferred, since it allows you to see all didv and STM maps for <V,0> interval. `states`  are useful for molecular systems - gives all dIdV maps for at energies of all eigenstates in between Vmin and Vmax . `didv`  calculates a single dIdV map at the energy of V.
 
   `Eta` ~ Width of the Lorentzian function for energy smearing. Deppending on system it can reach various values: for single molecular orbital very low number – 1e-6 eV; For standard slabs – 0.05-0.1 eV; For low layered or small slabs – 0.3-0.5 eV
 
@@ -263,21 +276,6 @@ __Functions inside guiMethods.py:__
 - `imported()` ~ code inside this function runs when you click import button
 
 - `newPPSTM_simple()` ~ this corresponds to button Run and it calculates the main results
-
-### EXAMPLE
-
-- Go to PPSTM directory and run `> python GUI.py`
-
-In the PPSTM/tests/ directory you can find folders with testing data e.g.`4N-coronene`.
-Inside the test folder you will find the already saved GUI options for this test: _4nCoroneneOpt.txt_
-
-- Now, having GUI in front of you, click `Load options`, go to the test's directory and choose _.txt_ file with options
-
-- After loading the options, click `Import` button. Wait for the terminal to say _energies prepared, coeffecients read_
-
-- Now click `Run`
-
-Now you've run the simulation and plotted the image.
 
 ## TODO :
 _(but I will probably not have time to do it any time soon. Please send me a message if something would be interesting for you, I can try to speed it up.)_

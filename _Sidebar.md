@@ -15,6 +15,13 @@
    - [Tip model and its orbitals](https://github.com/ondrejkrejci/PPSTM/wiki#tip-model-and-its-orbitals)
    - [Atoms model plotting](https://github.com/ondrejkrejci/PPSTM/wiki#atoms-model-plotting)
  - [GUI for PPSTM code](https://github.com/ondrejkrejci/PPSTM/wiki#GUI-for-PPSTM-code)
+   - [Usage](https://github.com/ondrejkrejci/PPSTM/wiki#usage)
+   - [Example](https://github.com/ondrejkrejci/PPSTM/wiki#example)
+   - [Input Part](https://github.com/ondrejkrejci/PPSTM/wiki#input-part)
+   - [Running Options](https://github.com/ondrejkrejci/PPSTM/wiki#running-options-part)
+   - [Plotting Part](https://github.com/ondrejkrejci/PPSTM/wiki#plotting-part)
+   - [Relaxed Scan](https://github.com/ondrejkrejci/PPSTM/wiki#relaxed-scan)
+   - [Advanced Options](https://github.com/ondrejkrejci/PPSTM/wiki#advanced-options)
  - [TODO](https://github.com/ondrejkrejci/PPSTM/wiki#todo-)
  - [Contact](https://github.com/ondrejkrejci/PPSTM/wiki#contact)
 
