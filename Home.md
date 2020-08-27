@@ -268,7 +268,7 @@ __Functions inside guiMethods.py:__
 
 - Go to PPSTM directory and run `> python GUI.py`
 
-In the PPSTM/tests/ directory you can find folders with testing data e.g.`4N-coronene`
+In the PPSTM/tests/ directory you can find folders with testing data e.g.`4N-coronene`.
 Inside the test folder you will find the already saved GUI options for this test: _4nCoroneneOpt.txt_
 
 - Now, having GUI in front of you, click `Load options`, go to the test's directory and choose _.txt_ file with options
