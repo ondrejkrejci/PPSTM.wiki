@@ -141,7 +141,7 @@ Give requiered input parameters. All the fields in this section are necessary.
 
   - `pbc` ~ Affects only calculations of L-J poetential. The code is always periodic from the nature of its design: PBC False means nPBC 0 0 0 ; PBC True means read nPBC parameter
 
-  - `lvs` ~ 2D lattice vectors, works as 2D array e.g. \[\[ax,ay],\[bx,by]] or a file e.g. _input.lvs_
+  - `lvs` ~ 2D lattice vectors, works as 2D array or a file e.g. _input.lvs_
 
   - Give `Input files path` which is a path to your directory with necessary data: DFT pre-calculated eigen-energies and eigen-vectors and geometry
 
