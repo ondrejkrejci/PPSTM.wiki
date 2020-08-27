@@ -141,7 +141,7 @@ Give requiered input parameters. All the fields in this section are necessary.
 
   - `pbc` ~ Affects only calculations of L-J poetential. The code is always periodic from the nature of its design: PBC False means nPBC 0 0 0 ; PBC True means read nPBC parameter
 
-  - `lvs` ~ 2D lattice vectors, works as 2D array e.g. [[ax,ay],[bx,by]] or a file e.g. _input.lvs_
+  - `lvs` ~ 2D lattice vectors, works as 2D array e.g. \[\[ax,ay],\[bx,by]] or a file e.g. _input.lvs_
 
   - Give `Input files path` which is a path to your directory with necessary data: DFT pre-calculated eigen-energies and eigen-vectors and geometry
 
@@ -151,9 +151,9 @@ Give requiered input parameters. All the fields in this section are necessary.
 
   - `cut_at` ~ number of atoms that contribute to the tunneling (-1 = all atoms)
 
-  - `lower_atoms` ~ works as 1D array of integers; [] = None -- No atoms has lowered hopping; be aware python numbering occurs here: [0] - means lowering of the 1st atom; [0,1,2,3] -- lowering of 1st 4 atoms ...
+  - `lower_atoms` ~ works as 1D array of integers; [] = None -- No atoms has lowered hopping; be aware python numbering occurs here: \[0] - means lowering of the 1st atom; \[0,1,2,3] -- lowering of 1st 4 atoms ...
 
-  - `lower_coefs` ~ works as 1D array of floats; [] = None -- No lowering of the hoppings; [0.5] -- lowering of the 1st atom hopping to 0.5; [0.5,0.5,0.5,0.5] -- lowering of 1st 4 atoms to 0.5 ... 
+  - `lower_coefs` ~ works as 1D array of floats; [] = None -- No lowering of the hoppings; \[0.5] -- lowering of the 1st atom hopping to 0.5; \[0.5,0.5,0.5,0.5] -- lowering of 1st 4 atoms to 0.5 ... 
 
 Now click `Import` ~ without importing, you won't be able to run the program.
     
