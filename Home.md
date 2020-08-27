@@ -147,13 +147,13 @@ Give requiered input parameters. All the fields in this section are necessary.
 
   - Give the name of `geometry file`, together with extension e.g. `input.xyz.`
     
-  - Give CP2K/GPAW ~ name used in CP2K calculations or GPAW calc
+  - Give CP2K/GPAW ~ name used in CP2K or GPAW calculations
 
   - `cut_at` ~ number of atoms that contribute to the tunneling (-1 = all atoms)
 
-  - `lower_atoms` ~ works as 1D array of integers; [] = None -- No atoms has lowered hopping; be aware python numbering occurs here: \[0] - means lowering of the 1st atom; \[0,1,2,3] -- lowering of 1st 4 atoms ...
+  - `lower_atoms` ~ works as 1D array of integers; [] = _None_ means that no atoms has lowered hopping; Be aware that python numbering occurs here: \[0] -- means lowering of the 1st atom; \[0,1,2,3] -- lowering of 1st 4 atoms.
 
-  - `lower_coefs` ~ works as 1D array of floats; [] = None -- No lowering of the hoppings; \[0.5] -- lowering of the 1st atom hopping to 0.5; \[0.5,0.5,0.5,0.5] -- lowering of 1st 4 atoms to 0.5 ... 
+  - `lower_coefs` ~ works as 1D array of floats; [] = _None_ means that no lowering of the hoppings; \[0.5] -- lowering of the 1st atom hopping to 0.5; \[0.5,0.5,0.5,0.5] -- lowering of 1st 4 atoms to 0.5. 
 
 Now click `Import` ~ without importing, you won't be able to run the program.
     
