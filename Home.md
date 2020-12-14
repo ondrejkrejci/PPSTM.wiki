@@ -1,6 +1,6 @@
 # Probe Particle Scanning Tunnelling Microscopy (PPSTM) simulation package:
 
-  ![](IMG/PPSTM_logo_25dpi.png)
+  ![](IMG/PPSTM_logo_50dpi.png)
 
 ## Compilation and overview:
 
