@@ -1,5 +1,7 @@
 # Probe Particle Scanning Tunnelling Microscopy (PPSTM) simulation package:
 
+  ![](IMG/PPSTM_logo_25dpi.png)
+
 ## Compilation and overview:
 
 Written in Python 3 (operating language)/C++ (heavy machinery, via C_types) or optionally Python/OpenCL for run on graphics card. The later option works only for one example and is under (sleeping) development.
