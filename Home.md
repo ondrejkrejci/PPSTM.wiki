@@ -1,4 +1,9 @@
-# Probe Particle Scanning Tunnelling Microscopy (PPSTM) simulation package:
+# Please do not use anymore! Check the new repository within [Probe Particle organization](https://github.com/Probe-Particle):
+Code: [https://github.com/Probe-Particle/PPSTM](https://github.com/Probe-Particle/PPSTM)
+
+Wiki: [https://github.com/Probe-Particle/PPSTM.wiki](https://github.com/Probe-Particle/PPSTM.wiki)
+
+## Probe Particle Scanning Tunnelling Microscopy (PPSTM) simulation package:
 
   ![](IMG/PPSTM_logo_50dpi.png)
 
